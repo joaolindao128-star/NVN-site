@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NVN Programação — Sites Profissionais</title>
+  <meta name="description" content="NVN Programação: criamos sites profissionais sob demanda. Serviço pago. Não oferecemos dicas nem tutoriais — criamos para você."/>
+  <meta property="og:title" content="NVN Programação — Sites Profissionais"/>
+  <meta property="og:description" content="Serviço pago de criação de sites modernos e rápidos. Sem dicas ou tutoriais — nós fazemos para você."/>
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: #0f172a;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --brand: #0ea5e9;
+      --brand-2: #22d3ee;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(2, 6, 23, .45);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter,system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text); background: radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.08), transparent 60%),
+                        radial-gradient(900px 500px at 10% -20%, rgba(14,165,233,.15), transparent 60%),
+                        var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1120px, 92%); margin:auto}
+    .pill{display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .7rem; border:1px solid rgba(148,163,184,.2); border-radius:999px; color:var(--muted); font-size:.8rem}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:.6rem; padding:.9rem 1.1rem; border-radius:14px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#00131e; font-weight:700; box-shadow:var(--shadow); border:none}
+    .btn.ghost{background:transparent; color:var(--text); border:1px solid rgba(148,163,184,.25); box-shadow:none}
+    .btn:hover{transform: translateY(-1px); filter:saturate(1.1)}
+    .tag{font-size:.78rem; color:var(--muted)}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.1) blur(8px); background:rgba(2,6,23,.6); border-bottom:1px solid rgba(148,163,184,.15)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding: .9rem 0}
+    .brand{display:flex; align-items:center; gap:.7rem; font-weight:800; letter-spacing:.3px}
+    .logo{width:36px; height:36px; border-radius:12px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display:grid; place-items:center; color:#00131e; font-weight:900; box-shadow:var(--shadow)}
+    nav ul{list-style:none; display:flex; gap:1.1rem; padding:0; margin:0}
+    nav a{color:var(--muted); font-weight:500}
+    nav a:hover{color:var(--text)}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.2fr 1fr; gap:2rem; align-items:center; padding: 3rem 0 2rem}
+    .hero h1{font-size: clamp(2rem, 4vw + .5rem, 3.2rem); line-height:1.05; margin:0 0 1rem}
+    .hero p{color:var(--muted); font-size:1.05rem; margin:0 0 1.6rem}
+    .high{background: linear-gradient(135deg, var(--brand), var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .hero-card{background:linear-gradient(180deg, rgba(15,23,42,.8), rgba(15,23,42,.6)); border:1px solid rgba(148,163,184,.15); border-radius: var(--radius); padding:1rem; box-shadow:var(--shadow)}
+    .stats{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-top:1rem}
+    .stat{background:rgba(2,6,23,.6); border:1px solid rgba(148,163,184,.15); padding:1rem; border-radius:16px; text-align:center}
+    .stat strong{font-size:1.4rem}
+
+    /* Sections */
+    section{padding: 3rem 0}
+    h2{font-size:clamp(1.6rem, 1.2rem + 2vw, 2.2rem); margin:0 0 .8rem}
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem}
+    .card{background:linear-gradient(180deg, rgba(15,23,42,.85), rgba(15,23,42,.7)); border:1px solid rgba(148,163,184,.15); padding:1.2rem; border-radius:var(--radius)}
+
+    /* Portfolio */
+    .work{display:grid; grid-template-columns: repeat(12, 1fr); gap:1rem}
+    .item{grid-column: span 6; background: #0b1220; border:1px solid rgba(148,163,184,.12); border-radius:18px; overflow:hidden}
+    .item .thumb{aspect-ratio:16/9; background:linear-gradient(135deg, rgba(14,165,233,.15), rgba(34,211,238,.08)); display:grid; place-items:center}
+    .item .thumb svg{width:64px; height:64px; opacity:.8}
+    .item .body{padding:1rem}
+
+    /* CTA */
+    .cta{display:flex; flex-direction:column; align-items:center; text-align:center; gap:1rem; padding:2rem; border:1px solid rgba(148,163,184,.15); border-radius:24px; background:linear-gradient(180deg, rgba(14,165,233,.08), rgba(34,211,238,.05))}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(148,163,184,.15); padding:2rem 0; color:var(--muted)}
+
+    /* Badges */
+    .badges{display:flex; gap:.6rem; flex-wrap:wrap}
+    .badge{border:1px solid rgba(148,163,184,.2); padding:.45rem .7rem; border-radius:999px; font-size:.8rem; color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{grid-template-columns: 1fr; padding-top:2rem}
+      .stats{grid-template-columns: 1fr 1fr}
+      .grid-3{grid-template-columns: 1fr}
+      .work .item{grid-column: span 12}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="NVN Programação — Início">
+        <div class="logo">NVN</div>
+        <span>NVN Programação</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato" class="btn" style="padding:.55rem .9rem">Pedir orçamento</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero" aria-label="Apresentação">
+      <div>
+        <span class="pill" aria-hidden="true">Sites modernos • Performance • SEO</span>
+        <h1>
+          Criamos sites incríveis para sua empresa.
+          <span class="high">Serviço profissional e pago</span> — nós fazemos tudo por você.
+        </h1>
+        <p>
+          Na <strong>NVN Programação</strong> o foco é simples: <em>você paga, nós criamos seu site completo</em>. Não fornecemos dicas, aulas ou tutoriais. Entregamos um produto pronto, rápido e bonito, alinhado ao seu objetivo.
+        </p>
+        <div style="display:flex; gap:.7rem; flex-wrap:wrap">
+          <a class="btn" href="#contato">Solicitar proposta</a>
+          <a class="btn ghost" href="#portfolio">Ver trabalhos</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>+50</strong><div class="tag">sites entregues</div></div>
+          <div class="stat"><strong>98%</strong><div class="tag">clientes satisfeitos</div></div>
+          <div class="stat"><strong>72h</strong><div class="tag">média p/ landing page</div></div>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop" alt="Mockup de site em telas" style="width:100%; height:auto; border-radius:14px"/>
+        <div style="display:flex; gap:.6rem; margin-top:.8rem" class="badges">
+          <span class="badge">Layout responsivo</span>
+          <span class="badge">SEO técnico</span>
+          <span class="badge">Boas práticas de código</span>
+          <span class="badge">Hospedagem e domínio</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" aria-label="Serviços">
+      <h2>Serviços</h2>
+      <p class="tag">Sem dicas, sem tutoriais — apenas entrega profissional.</p>
+      <div class="grid-3" style="margin-top:1rem">
+        <article class="card">
+          <h3>Site institucional</h3>
+          <p>Site completo para apresentar sua empresa, produtos e contato. Design moderno, conteúdo otimizado e integração com WhatsApp.</p>
+        </article>
+        <article class="card">
+          <h3>Landing pages</h3>
+          <p>Páginas de alta conversão para campanhas. Performance, SEO e integrações com formulários e analytics.</p>
+        </article>
+        <article class="card">
+          <h3>Loja virtual</h3>
+          <p>Catálogo, carrinho e checkout com as principais plataformas do mercado. Layout profissional e seguro.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section id="portfolio" aria-label="Portfólio">
+      <h2>Alguns trabalhos</h2>
+      <div class="work" style="margin-top:1rem">
+        <!-- Item 1 -->
+        <article class="item">
+          <div class="thumb" role="img" aria-label="Projeto de Restaurante">
+            <!-- icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h2v8a2 2 0 1 1-2 0V2zm6 0h2v6h2V2h2v10a3 3 0 0 1-3 3h-3V2zM4 22a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4H4z"/></svg>
+          </div>
+          <div class="body">
+            <h3>Restaurante Sabor & Arte</h3>
+            <p class="tag">Site institucional • SEO • Reserva online</p>
+          </div>
+        </article>
+        <!-- Item 2 -->
+        <article class="item">
+          <div class="thumb" role="img" aria-label="Projeto Loja Online">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16l-1.5 9a4 4 0 0 1-4 3.3H9.5A4 4 0 0 1 5.6 13L4 4zm5 16a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm8 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+          </div>
+          <div class="body">
+            <h3>ShopX Fashion</h3>
+            <p class="tag">E-commerce • Checkout seguro • Integrações</p>
+          </div>
+        </article>
+        <!-- Item 3 -->
+        <article class="item">
+          <div class="thumb" role="img" aria-label="Projeto Consultoria">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3zm1 5h6v6h-2V10h-4V8z"/></svg>
+          </div>
+          <div class="body">
+            <h3>Consultoria Delta</h3>
+            <p class="tag">Landing page • Captura de leads • Analytics</p>
+          </div>
+        </article>
+        <!-- Item 4 -->
+        <article class="item">
+          <div class="thumb" role="img" aria-label="Projeto Saúde">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16 4 13 4 9a6 6 0 0 1 12 0c0 4-3 7-8 12zm0-13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+          </div>
+          <div class="body">
+            <h3>Clínica Vida+</h3>
+            <p class="tag">Site institucional • Blog • Otimização de velocidade</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" aria-label="Sobre">
+      <h2>Sobre a NVN Programação</h2>
+      <div class="card" style="margin-top:1rem">
+        <p>
+          Somos especialistas em <strong>desenvolvimento de sites</strong>. Trabalhamos com prazos curtos, transparência e foco em resultado.
+          <br/>Deixamos claro: <strong>não damos dicas, nem tutoriais</strong>. Nosso trabalho é <strong>executar</strong> e entregar seu site pronto, publicado e com suporte pós-entrega.
+        </p>
+        <div class="badges" style="margin-top:.6rem">
+          <span class="badge">Performance (Lighthouse 90+)</span>
+          <span class="badge">Acessibilidade</span>
+          <span class="badge">Hospedagem & Domínio</span>
+          <span class="badge">Integração WhatsApp</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="contato" aria-label="Contato">
+      <div class="cta">
+        <h2>Pronto para começar?</h2>
+        <p class="tag">Serviço pago — fale com a gente e receba um orçamento rápido.</p>
+        <div style="display:flex; gap:.7rem; flex-wrap:wrap; justify-content:center">
+          <!-- Substitua DDD e NUMERO pelo seu WhatsApp -->
+          <a class="btn" href="https://wa.me/4195747449" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+        <small class="tag">Horário comercial • Resposta em até 1 dia útil</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap">
+      <div>© <span id="year"></span> NVN Programação. Todos os direitos reservados.</div>
+      <div class="badges">
+        <span class="badge">CNPJ • sob consulta</span>
+        <span class="badge">Contrato e nota fiscal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Ano automático no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
